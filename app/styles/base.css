@@ -1,0 +1,244 @@
+/* app/styles/base.css */
+
+/* Font Definitions */
+@font-face {
+  font-family: 'Syne';
+  src: url('/fonts/Syne.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-Regular.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/CormorantGaramond-Italic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background-color: var(--void-000);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+a {
+  color: var(--spectra-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-smooth);
+}
+a:hover {
+  color: var(--spectra-primary);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(123, 108, 246, 0.25);
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 108, 246, 0.5);
+}
+
+/* Draggable Frameless Titlebar */
+.spectra-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--space-10);
+  background: var(--void-100);
+  border-bottom: 1px solid var(--border-subtle);
+  user-select: none;
+  -webkit-app-region: drag;
+  padding: 0 var(--space-4);
+  z-index: 1000;
+}
+
+.spectra-titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  -webkit-app-region: no-drag;
+}
+
+.spectra-titlebar-logo {
+  width: 16px;
+  height: 16px;
+}
+
+.spectra-titlebar-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.spectra-titlebar-center {
+  flex-grow: 1;
+  height: 100%;
+}
+
+.spectra-titlebar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  -webkit-app-region: no-drag;
+}
+
+.spectra-win-btn {
+  background: transparent;
+  border: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  color: var(--text-secondary);
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.spectra-win-btn:hover {
+  background: var(--void-400);
+  color: var(--text-primary);
+}
+
+.spectra-win-btn[data-action="close"]:hover {
+  background: var(--spectra-tertiary);
+  color: #fff;
+}
+
+/* Global Noise overlay structure */
+.noise-overlay-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.noise-overlay-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--noise-overlay);
+  background-repeat: repeat;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Global Progress Scan Line */
+.spectra-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--spectra-primary),
+    var(--spectra-secondary),
+    var(--spectra-tertiary),
+    var(--spectra-gold),
+    var(--spectra-green)
+  );
+  z-index: 10001;
+  background-size: 200% 100%;
+  animation: shimmer-sweep 2s linear infinite;
+  display: none;
+}
+
+.spectra-scanline[data-active="true"] {
+  display: block;
+}
+
+/* Layout Shell styling */
+.spectra-app-shell {
+  display: flex;
+  flex-direction: row;
+  height: calc(100vh - var(--space-10));
+  width: 100vw;
+  overflow: hidden;
+}
+
+.spectra-sidebar {
+  width: 64px;
+  background-color: var(--void-100);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-4) 0;
+  gap: var(--space-4);
+  z-index: 50;
+}
+
+.spectra-sidebar-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-smooth);
+}
+
+.spectra-sidebar-btn:hover {
+  background: var(--void-300);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.spectra-sidebar-btn[data-active="true"] {
+  background: var(--void-300);
+  color: var(--spectra-secondary);
+  border-color: var(--border-active);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.15);
+}
+
+.spectra-main-content {
+  flex-grow: 1;
+  background-color: var(--void-000);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  width: calc(100vw - 64px);
+}
